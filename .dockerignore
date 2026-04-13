@@ -1,0 +1,13 @@
+node_modules
+.next
+.git
+.gitignore
+*.md
+docker-compose.yml
+Caddyfile
+.env
+.env.local
+.env.example
+data/
+prisma/*.db
+prisma/*.db-journal

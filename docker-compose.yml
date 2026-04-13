@@ -1,0 +1,32 @@
+services:
+  kitab:
+    build: .
+    container_name: kitab
+    ports:
+      - "3020:3000"
+    volumes:
+      - ./data:/app/data
+      - ./uploads:/app/public/uploads
+    environment:
+      - DATABASE_URL=file:/app/data/kitab.db
+      - NEXTAUTH_URL=${NEXTAUTH_URL:-http://localhost:3020}
+      - NEXTAUTH_SECRET=${NEXTAUTH_SECRET:?Set NEXTAUTH_SECRET in .env}
+      - AUTH_TRUST_HOST=true
+      - ADMIN_HOSTNAME=${ADMIN_HOSTNAME:-localhost:3000}
+      - BASE_DOMAIN=${BASE_DOMAIN:-localhost}
+      - SITE_BASE_DOMAIN=${SITE_BASE_DOMAIN:-localhost}
+      - ADMIN_EMAIL=${ADMIN_EMAIL:-admin@kitab.dev}
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD:-changeme}
+      - SMTP_HOST=${SMTP_HOST:-}
+      - SMTP_PORT=${SMTP_PORT:-587}
+      - SMTP_USER=${SMTP_USER:-}
+      - SMTP_PASS=${SMTP_PASS:-}
+      - SMTP_FROM=${SMTP_FROM:-noreply@example.com}
+      - BROWSERLESS_URL=${BROWSERLESS_URL:-}
+      - BROWSERLESS_TOKEN=${BROWSERLESS_TOKEN:-}
+      - PEXELS_API_KEY=${PEXELS_API_KEY:-}
+      - OLLAMA_BASE_URL=${OLLAMA_BASE_URL:-}
+      - OLLAMA_MODEL=${OLLAMA_MODEL:-}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped

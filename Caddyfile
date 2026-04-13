@@ -1,0 +1,18 @@
+# Kitab — Caddy Configuration
+# Handles HTTPS, reverse proxy, and wildcard subdomains
+# Replace example.com with your actual domain
+
+# Admin panel
+app.example.com {
+	reverse_proxy kitab:3000
+}
+
+# Wildcard subdomains for sites
+*.example.com {
+	reverse_proxy kitab:3000
+}
+
+# Default (for development / custom domains)
+:80 {
+	reverse_proxy kitab:3000
+}
